@@ -1,0 +1,54 @@
+﻿# Prisoner Rite Conversion - effects
+
+# Converts the released prisoner (scope:recipient) to the rite of scope:puppet_or_actor.
+# Same consequences as the vanilla forced conversion (convert_to_rite_with_consequences_effect: piety and
+# stress losses if they barely know the rite) and the same relatives as the vanilla Demand Conversion:
+# spouses at either court or vassals of either, and close or extended family at the prisoner's court.
+# Only AI relatives of the same faith who follow another rite are converted.
+# No crypto-religionist choice: both rites belong to the same faith.
+prc_demand_rite_conversion_effect = {
+	scope:puppet_or_actor.rite = { save_scope_as = prc_conversion_rite }
+	scope:recipient = {
+		add_to_list = prc_rite_converts
+		every_spouse = {
+			limit = {
+				OR = {
+					is_courtier_of = scope:puppet_or_actor
+					is_courtier_of = scope:recipient
+					is_vassal_of = scope:puppet_or_actor
+					is_vassal_of = scope:recipient
+				}
+				is_ai = yes
+				faith = scope:puppet_or_actor.faith
+				rite != scope:prc_conversion_rite
+				NOT = { has_character_flag = ai_will_not_convert }
+				NOT = { is_in_list = prc_rite_converts }
+			}
+			add_to_list = prc_rite_converts
+		}
+		if = {
+			limit = { is_ruler = yes }
+			every_close_or_extended_family_member = {
+				limit = {
+					employer ?= scope:recipient
+					is_ai = yes
+					faith = scope:puppet_or_actor.faith
+					rite != scope:prc_conversion_rite
+					NOT = { has_character_flag = ai_will_not_convert }
+					NOT = { is_in_list = prc_rite_converts }
+				}
+				add_to_list = prc_rite_converts
+			}
+		}
+	}
+	every_in_list = {
+		list = prc_rite_converts
+		convert_to_rite_with_consequences_effect = { RITE = scope:prc_conversion_rite }
+		hidden_effect = {
+			add_character_flag = {
+				flag = converted_by_forced_conversion_interaction
+				years = 5
+			}
+		}
+	}
+}
