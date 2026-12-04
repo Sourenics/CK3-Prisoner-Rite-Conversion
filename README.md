@@ -7,6 +7,7 @@ A Crusader Kings III mod that lets you demand that a prisoner convert to your ri
 - **Game version:** 1.21.x
 - **Mod version:** 1.0.0
 - **Author:** [Sourenics](https://github.com/Sourenics)
+- **Steam Workshop:** [Prisoner Rite Conversion](https://steamcommunity.com/sharedfiles/filedetails/?id=3850835920)
 
 ## Features
 
